@@ -29,8 +29,7 @@ Inimigo criarInimigo(
         .velocidade = tabelaInimigos[tipoInimigo].velocidade * escala,
         .pontosVida = tabelaInimigos[tipoInimigo].pv * escala,
         .pontosVidaMaximo = tabelaInimigos[tipoInimigo].pv * escala,
-        .valorXP = tabelaInimigos[tipoInimigo].valorXP,
-        .ativo = true
+        .valorXP = tabelaInimigos[tipoInimigo].valorXP
     };
 }
 

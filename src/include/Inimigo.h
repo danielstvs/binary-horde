@@ -21,7 +21,6 @@ typedef struct Inimigo {
     float pontosVida;
     float pontosVidaMaximo;
     int valorXP;            // XP dado ao morrer
-    bool ativo;
 } Inimigo;
 
 /**
