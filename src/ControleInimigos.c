@@ -1,34 +1,33 @@
 #include "ControleInimigos.h"
 
-#define VEL_INIMIGO 50.0f
-#define PV_INIMIGO 10
-
 void gerarInimigos( Jogo *jogo ) {
-    while( jogo->acumuladorNascInimigos >= 1.0f && 
+    while ( jogo->acumuladorNascInimigos >= 1.0f &&
             jogo->qtdInimigosAtivos < QTD_MAX_INIMIGOS ) {
-// CRIAR FUNÇÃO QUE GERENCIA OS ATRIBUTOS DOS INIMIGOS A SEREM GERADOS DE ACORDO COM O TEMPO.
-        jogo->inimigo[jogo->qtdInimigosAtivos] = criarInimigo( 
-            jogo->jogador.posicao,
-            TAM_INIMIGO / 2,
-            VEL_INIMIGO,
-            PV_INIMIGO,
-            jogo->qtdInimigosAtivos
-        );
-        jogo->qtdInimigosAtivos += 1;
+
+        // Escolha do tipo por tempo
+        float t = jogo->tempoDecorrido;
+        int r = GetRandomValue( 0, 99 );
+        TipoInimigo tipo = INIMIGO_NORMAL;
+        if ( t > 20.0f && r < 30 )  tipo = INIMIGO_RAPIDO;
+        if ( t > 45.0f && r >= 90 ) tipo = INIMIGO_TANQUE;
+
+        // Array denso → append direto
+        jogo->inimigo[jogo->qtdInimigosAtivos] =
+            criarInimigo( jogo->jogador.posicao, tipo, jogo->contIdInimigos);
+        jogo->contIdInimigos += 1;
+        jogo->qtdInimigosAtivos++;
         jogo->acumuladorNascInimigos -= 1.0f;
+        
     }
 }
 
-void atualizaInimigosAtivos( Inimigo *inimigo, Vector2 posJogador, int qtdAtivos, float delta ) {
+void atualizaInimigosAtivos( Inimigo *inimigos, Vector2 posJogador, int qtdAtivos, float delta ) {
     for ( int i = 0; i < qtdAtivos; i++ ) {
-        if ( inimigo[i].ativo )
-            atualizarPosInimigo( &inimigo[i], posJogador, delta ); 
+        atualizarPosInimigo( &inimigos[i], posJogador, delta );
     }
 }
 
-void desenhaInimigosAtivos( Inimigo *inimigo, int qtdAtivos ) {
-    for ( int i = 0; i < qtdAtivos; i++ ) {
-        if ( inimigo[i].ativo )
-            desenharInimigo( &inimigo[i] );
-    }
+void desenhaInimigosAtivos( Inimigo *inimigos, int qtdAtivos ) {
+    for ( int i = 0; i < qtdAtivos; i++ )
+        desenharInimigo( &inimigos[i] );
 }

@@ -4,7 +4,7 @@
 
 #include "raymath.h"
 
-#define TAM_JOGADOR 48
+#define TAM_JOGADOR 48 // raio 24 ??? PQ CARALHOS ISSO?
 #define VELOCIDADE_INICIAL 150
 #define PV_INICIAL 100.0f
 #define TEMP_INVULNERAVEL 1.0f
@@ -14,17 +14,25 @@
 Jogador criarJogador( void ) {
     return (Jogador){
         .armas = {
-            [0] = inicializarArma( ARMA_TREM ),
+            [0] = criarArma( GetRandomValue(0, QTD_TIPOS_ARMA - 1 ) ),
         },
         .posicao = (Vector2){ 
             GetScreenWidth() / 2.0f,
             GetScreenHeight() / 2.0f 
         },
         .direcao = Vector2Zero(),
-        .raio = TAM_JOGADOR / 2,
+        .ultimaDirecao = { 1.0f, 0.0f },
+
         .qtdArmasAtivas = 1,
+        .nivel = 1,
+        .xp = 0,
+        .xpProximo = 5,
+        
+        .raio = TAM_JOGADOR / 2,
         .velocidade = VELOCIDADE_INICIAL,
         .pontosVida = PV_INICIAL,
+        .pontosVidaMaximo = PV_INICIAL,
+        .raioColeta = 80.0f,
         .tempoInvulneravel = 0.0f,
     };
 }
@@ -42,8 +50,13 @@ void atualizarJogador( Jogador *jogador, float delta ) {
     if ( IsKeyDown( KEY_D ) ) jogador->direcao.x += 1.0f;
     if ( IsKeyDown( KEY_W ) ) jogador->direcao.y -= 1.0f;
     if ( IsKeyDown( KEY_S ) ) jogador->direcao.y += 1.0f;
-  
-    jogador->direcao = Vector2Normalize( jogador->direcao );
+
+    if ( Vector2LengthSqr( jogador->direcao ) > 0.0f ) {
+        jogador->direcao = Vector2Normalize( jogador->direcao );
+        jogador->ultimaDirecao = jogador->direcao;
+    } else {
+        jogador->direcao = Vector2Zero();
+    }
 
     jogador->posicao.x += jogador->direcao.x * jogador->velocidade * delta;
     jogador->posicao.y += jogador->direcao.y * jogador->velocidade * delta;
@@ -76,7 +89,7 @@ void desenharPV( Jogador *jogador ) {
             jogador->posicao.y + TAM_JOGADOR / 2 + ESPACO_VAZIO 
         },
         (Vector2){ 
-            TAM_JOGADOR * jogador->pontosVida / 100.0f,
+            TAM_JOGADOR * jogador->pontosVida / jogador->pontosVidaMaximo,
             ESPACO_VAZIO
         },
         GREEN

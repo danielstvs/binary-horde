@@ -1,7 +1,6 @@
 #pragma once
 
-#include "ArmaDoJogador.h"
-
+#include "Armas.h"
 #include "raylib.h"
 
 #define QTD_MAX_ARMAS_JOGADOR 6
@@ -9,13 +8,21 @@
 typedef struct Jogo Jogo;
 
 typedef struct Jogador {
-    ArmaDoJogador armas[QTD_MAX_ARMAS_JOGADOR];
+    Arma armas[QTD_MAX_ARMAS_JOGADOR];
     Vector2 posicao;
     Vector2 direcao;
+    Vector2 ultimaDirecao;
+
     int qtdArmasAtivas;
+    int nivel;              //
+    int xp;                 //
+    int xpProximo;          //
+
     float raio;
     float velocidade;
     float pontosVida;
+    float pontosVidaMaximo; //
+    float raioColeta;       //
     float tempoInvulneravel;
 } Jogador;
 

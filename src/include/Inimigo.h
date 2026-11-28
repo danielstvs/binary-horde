@@ -5,12 +5,22 @@
 
 #define TAM_INIMIGO 32
 
+typedef enum TipoInimigo {
+    INIMIGO_NORMAL,
+    INIMIGO_RAPIDO,
+    INIMIGO_TANQUE,
+    QTD_TIPOS_INIMIGO
+} TipoInimigo;
+
 typedef struct Inimigo {
     Vector2 posicao;
     int idInimigo;
+    TipoInimigo tipo;
     float raio;
     float velocidade;
     float pontosVida;
+    float pontosVidaMaximo;
+    int valorXP;            // XP dado ao morrer
     bool ativo;
 } Inimigo;
 
@@ -25,7 +35,7 @@ typedef struct Inimigo {
  * @param id Contador de inimigos ativos.
  * @return Inimigo
  */
-Inimigo criarInimigo( Vector2 posJogador, float raio, float velocidade, float pontosVida, int id );
+Inimigo criarInimigo( Vector2 posJogador, int tipoInimigo, int id );
 
 /**
  * @brief Atualiza a posição dos inimigos.
