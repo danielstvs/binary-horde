@@ -14,15 +14,15 @@ typedef struct Jogador {
     Vector2 ultimaDirecao;
 
     int qtdArmasAtivas;
-    int nivel;              //
-    int xp;                 //
-    int xpProximo;          //
+    int nivel;
+    int xp;
+    int xpProximo;
 
     float raio;
     float velocidade;
     float pontosVida;
-    float pontosVidaMaximo; //
-    float raioColeta;       //
+    float pontosVidaMaximo;
+    float raioColeta;
     float tempoInvulneravel;
 } Jogador;
 

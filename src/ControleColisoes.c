@@ -39,7 +39,7 @@ static bool projetilAcertaInimigo( const Projetil *p, const Inimigo *inimigo ) {
 void verificarColisoesProjeteis( Projetil projeteis[], int qtdProjeteis,
                                   Inimigo inimigos[], int *qtdInimigos,
                                   SistemaProgressao *sp ) {
-    // ---- 1. Aplicar dano ----
+    // Aplicar dano
     for ( int i = 0; i < qtdProjeteis; i++ ) {
         Projetil *p = &projeteis[i];
         if ( !p->ativo || !p->podeCausarDano ) continue;
@@ -60,23 +60,20 @@ void verificarColisoesProjeteis( Projetil projeteis[], int qtdProjeteis,
         }
     }
 
-    // ---- 2. Swap-and-pop dos inimigos mortos ----
+    // Swap-and-pop dos inimigos mortos
     int j = 0;
     while ( j < *qtdInimigos ) {
         if ( inimigos[j].pontosVida <= 0.0f ) {
             spawnOrbXP( sp, inimigos[j].posicao, inimigos[j].valorXP );
-            inimigos[j] = inimigos[*qtdInimigos - 1];   // swap
-            ( *qtdInimigos )--;                          // pop
-            // NÃO incrementa j — reavalia o novo elemento
+            inimigos[j] = inimigos[*qtdInimigos - 1];
+            ( *qtdInimigos )--;
         } else {
             j++;
         }
     }
 }
 
-void verificarColisaoJogadorInimigos( Jogador *jogador,
-                                       Inimigo inimigos[], int qtdInimigos,
-                                       float delta ) {
+void verificarColisaoJogadorInimigos( Jogador *jogador,Inimigo inimigos[], int qtdInimigos ) {
     if ( jogador->tempoInvulneravel > 0.0f ) return;
 
     for ( int i = 0; i < qtdInimigos; i++ ) {
@@ -88,5 +85,4 @@ void verificarColisaoJogadorInimigos( Jogador *jogador,
             break;
         }
     }
-    (void)delta;
 }

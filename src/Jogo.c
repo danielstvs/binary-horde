@@ -62,6 +62,7 @@ void atualizarJogo( Jogo *jogo, float delta ) {
 
     atualizarJogador( &jogo->jogador, delta );
     moverCamera( &jogo->camera, &jogo->jogador, jogo->velSuavidadeCamera, delta );
+    jogo->jogador.tempoInvulneravel -= delta;
 
     gerarInimigos( jogo );
 
@@ -85,7 +86,7 @@ void atualizarJogo( Jogo *jogo, float delta ) {
     jogo->killCount += ( inimigosAntes - jogo->qtdInimigosAtivos );
 
     verificarColisaoJogadorInimigos( &jogo->jogador, jogo->inimigo,
-                                      jogo->qtdInimigosAtivos, delta );
+                                      jogo->qtdInimigosAtivos );
 
     // Compacta projéteis no fim do frame
     compactarProjeteis( jogo->projeteis, &jogo->qtdProjeteis );
