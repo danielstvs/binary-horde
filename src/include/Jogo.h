@@ -4,53 +4,40 @@
 #include "Jogador.h"
 #include "Armas.h"
 #include "Progressao.h"
+#include "GradeEspacial.h"
+#include "FilaEventos.h"
+#include "PilhaEstados.h"
 #include "raylib.h"
+#include <stdbool.h>
 
-#define QTD_MAX_INIMIGOS 5000
-#define TAXA_INIMIGO_POR_SEGUNDO 5.75f
-
-typedef enum EstadoJogo {
-    JOGO_RODANDO,
-    JOGO_LEVEL_UP,
-    JOGO_GAME_OVER
-} EstadoJogo;
+#define QTD_MAX_INIMIGOS          5000
+#define TAXA_INIMIGO_POR_SEGUNDO  5.75f
+#define INTERVALO_CHEFE_SEGUNDOS  180.0f
 
 typedef struct Jogo {
     Jogador jogador;
     Camera2D camera;
+
     Inimigo inimigo[QTD_MAX_INIMIGOS];
     Projetil projeteis[QTD_MAX_PROJETEIS];
     SistemaProgressao progressao;
-    EstadoJogo estado;
+
+    GradeEspacial grade;
+    FilaEventos filaEventos;
+    PilhaEstados pilhaEstados;
 
     int contIdInimigos;
     int qtdInimigosAtivos;
     int qtdProjeteis;
     int killCount;
+    int chefeAtual;              // 0 = nenhum; 1 = primeiro chefe; etc.
+
     float acumuladorNascInimigos;
     float velSuavidadeCamera;
     float tempoDecorrido;
 } Jogo;
 
-/**
- * @brief Aloca dinâmicamente a estrutura
- * do jogo e zera todos os atributos.
- * 
- * @return Jogo*
- */
 Jogo *criarJogo( void );
-
-/**
- * @brief Atualiza o estado do jogo.
- */
 void atualizarJogo( Jogo *jogo, float delta );
-
-/**
- * @brief Desenha o estado atual do jogo.
- */
 void desenharJogo( Jogo *jogo );
-
-/**
- * @brief Distroi o objeto Jogo e suas dependências.
- */
 void destruirJogo( Jogo *jogo );

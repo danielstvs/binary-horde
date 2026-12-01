@@ -9,6 +9,7 @@ typedef enum TipoInimigo {
     INIMIGO_NORMAL,
     INIMIGO_RAPIDO,
     INIMIGO_TANQUE,
+    INIMIGO_CHEFE,      // NOVO
     QTD_TIPOS_INIMIGO
 } TipoInimigo;
 
@@ -20,34 +21,20 @@ typedef struct Inimigo {
     float velocidade;
     float pontosVida;
     float pontosVidaMaximo;
-    int valorXP;            // XP dado ao morrer
+    int valorXP;
 } Inimigo;
 
 /**
- * @brief Cria um novo inimigo com os parâmetros recebidos.
- * O número de id é o contador de inimigos ativos + 1.
- * 
- * @param posJogador Posição atual do jogador.
- * @param raio Raio do inimigo.
- * @param velocidade Velocidade do inimigo.
- * @param pontosVida Quantidade de pontos de vida do inimigo.
- * @param id Contador de inimigos ativos.
- * @return Inimigo
+ * @brief Cria inimigo comum. Aplica multiplicador de dificuldade
+ * baseado em tempoDecorrido (segundos desde o início da partida).
  */
-Inimigo criarInimigo( Vector2 posJogador, int tipoInimigo, int id );
+Inimigo criarInimigo( Vector2 posJogador, int tipoInimigo, int id, float tempoDecorrido );
 
 /**
- * @brief Atualiza a posição dos inimigos.
- * 
- * @param inimigo 
- * @param posJogador 
- * @param delta 
+ * @brief Cria um chefe. Escala com tempoDecorrido e com 'nivel'
+ * (1 = primeiro chefe, 2 = segundo, ...).
  */
+Inimigo criarChefe( Vector2 posJogador, int id, float tempoDecorrido, int nivel );
+
 void atualizarPosInimigo( Inimigo *inimigo, Vector2 posJogador, float delta );
-
-/**
- * @brief Desenha o inimigo na tela.
- * 
- * @param inimigo
- */
 void desenharInimigo( Inimigo *inimigo );

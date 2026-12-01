@@ -4,9 +4,9 @@
 #include <float.h>
 #include <math.h>
 
-// ============================================================================
-// TABELA DE DEFINIÇÕES
-// ============================================================================
+/*
+    TABELA DE DEFINIÇÕES
+*/
 typedef struct DefinicaoArma {
     TipoAtaque comportamento;
     float dano, recarga, velocidade, areaAlcance, duracao;
@@ -28,9 +28,10 @@ static const DefinicaoArma tabelaArmas[QTD_TIPOS_ARMA] = {
     [ARMA_METRALHADORA]= { PROJETIL_DIRECIONADO,  5.0f, 1.0f, 520.0f,  5.0f, 1.2f, 5, 1 }
 };
 
-// ============================================================================
-// ARSENAL
-// ============================================================================
+/**
+ *  ARSENAL
+ * 
+*/
 Arma criarArma( IdentificadorArma id ) {
     const DefinicaoArma *def = &tabelaArmas[id];
     return (Arma){
@@ -72,9 +73,10 @@ void evoluirArma( Arma *arma ) {
     if ( arma->nivel % 2 == 0 ) arma->qtdProjeteis++;
 }
 
-// ============================================================================
-// HELPERS
-// ============================================================================
+/**
+ *  HELPERS
+ * 
+ */
 
 // Append: pega a próxima posição livre e incrementa o contador.
 static Projetil *obterSlotLivre( Projetil projeteis[], int *qtdProjeteis ) {
@@ -138,9 +140,10 @@ static int encontrarInimigoNoCone(
     return melhor;
 }
 
-// ============================================================================
-// DISPARO
-// ============================================================================
+/**
+ *  DISPARO
+ * 
+ */
 static bool dispararArma(
     const Arma *arma, Vector2 posJogador, Vector2 direcaoJogador,
     Projetil projeteis[], int *qtdProjeteis,
@@ -383,9 +386,10 @@ static bool dispararArma(
     }
 }
 
-// ============================================================================
-// ATUALIZAÇÃO
-// ============================================================================
+/**
+ *  ATUALIZAÇÃO
+ * 
+ */
 void atualizarArmas( Arma arsenal[],
                      Vector2 posJogador, Vector2 direcaoJogador,
                      Projetil projeteis[], int *qtdProjeteis,
